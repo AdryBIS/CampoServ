@@ -110,11 +110,10 @@ flutter run --dart-define=SUPABASE_URL=... --dart-define=SUPABASE_ANON_KEY=...
 
 ## Despliegue
 
-1. Sube el repo a GitHub.
-2. Vercel → Import project → carpeta `web` → Framework SvelteKit.
-3. Agrega variables de entorno en Vercel.
-4. Cada push a `main` redepliega (HU-01).
-5. Genera APK release y súbelo a **GitHub Releases** (HU-02).
+- **Panel web en producción:** https://campo-serv-five.vercel.app
+- **Repositorio:** https://github.com/AdryBIS/CampoServ
+- Cada push a `main` redepliega automáticamente en Vercel (HU-01).
+- APK release se publica en **GitHub Releases** (HU-02).
 
 ## Usuarios de prueba
 

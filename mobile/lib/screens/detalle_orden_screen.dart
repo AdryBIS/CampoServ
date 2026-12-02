@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image/image.dart' as img;
@@ -127,12 +128,12 @@ class _DetalleOrdenScreenState extends State<DetalleOrdenScreen> {
     });
   }
 
-  Future<List<int>> _comprimir(XFile file) async {
+  Future<Uint8List> _comprimir(XFile file) async {
     final bytes = await file.readAsBytes();
     final decoded = img.decodeImage(bytes);
     if (decoded == null) return bytes;
     final resized = img.copyResize(decoded, width: min(1280, decoded.width));
-    return img.encodeJpg(resized, quality: 70);
+    return Uint8List.fromList(img.encodeJpg(resized, quality: 70));
   }
 
   Future<void> _cerrar() async {

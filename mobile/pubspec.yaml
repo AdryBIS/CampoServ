@@ -42,8 +42,6 @@ dependencies:
   flutter_map: ^8.4.0
   latlong2: ^0.10.1
   intl: ^0.20.3
-  permission_handler: ^13.0.2
-  camera: ^0.12.2
   image: ^4.13.1
 
 dev_dependencies:
