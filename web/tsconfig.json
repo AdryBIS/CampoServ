@@ -1,0 +1,23 @@
+{
+	"compilerOptions": {
+		"strict": true,
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"target": "esnext",
+		"verbatimModuleSyntax": true,
+		"isolatedModules": true,
+		"lib": ["esnext", "DOM", "DOM.Iterable"],
+		"skipLibCheck": true,
+		"resolveJsonModule": true,
+		"allowJs": true,
+		"checkJs": false,
+		"paths": {
+			"#lib": ["./src/lib/index.ts"],
+			"#lib/*": ["./src/lib/*"],
+			"$env/static/public": ["./src/env-static-public.d.ts"],
+			"$env/dynamic/private": ["./src/env-dynamic-private.d.ts"]
+		},
+		"types": ["vite/client"]
+	},
+	"include": ["src", "vite.config.ts", ".svelte-kit/types/**/$types.d.ts"]
+}

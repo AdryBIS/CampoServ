@@ -1,0 +1,155 @@
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+:root {
+	--brand: #0b3d5c;
+	--brand-2: #1a6b8a;
+	--accent: #c45c26;
+	--surface: #f3f6f8;
+	--ink: #14212b;
+}
+
+html,
+body {
+	min-height: 100%;
+	background:
+		radial-gradient(1200px 600px at 10% -10%, #d7e8f2 0%, transparent 55%),
+		radial-gradient(900px 500px at 100% 0%, #f0e2d6 0%, transparent 50%),
+		var(--surface);
+	color: var(--ink);
+	font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+	margin: 0;
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	border-radius: 0.5rem;
+	padding: 0.625rem 1rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	transition: 0.15s ease;
+	text-decoration: none;
+	border: none;
+	cursor: pointer;
+}
+
+.btn:disabled {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+.btn-primary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	border-radius: 0.5rem;
+	padding: 0.625rem 1rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	background: var(--brand);
+	color: #fff;
+	text-decoration: none;
+	border: none;
+	cursor: pointer;
+}
+
+.btn-primary:hover {
+	background: var(--brand-2);
+}
+
+.btn-primary:disabled {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+.btn-secondary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	border-radius: 0.5rem;
+	padding: 0.625rem 1rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	border: 1px solid #cbd5e1;
+	background: #fff;
+	color: #1e293b;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.btn-secondary:hover {
+	background: #f8fafc;
+}
+
+.btn-accent {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	border-radius: 0.5rem;
+	padding: 0.625rem 1rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	background: var(--accent);
+	color: #fff;
+	border: none;
+	cursor: pointer;
+}
+
+.btn-accent:hover {
+	filter: brightness(1.1);
+}
+
+.btn-accent:disabled {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+.input {
+	width: 100%;
+	border-radius: 0.5rem;
+	border: 1px solid #cbd5e1;
+	background: #fff;
+	padding: 0.625rem 0.75rem;
+	font-size: 0.875rem;
+	outline: none;
+}
+
+.input:focus {
+	border-color: var(--brand-2);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-2) 20%, transparent);
+}
+
+.label {
+	display: block;
+	margin-bottom: 0.25rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: #334155;
+}
+
+.card-panel {
+	border-radius: 1rem;
+	border: 1px solid color-mix(in srgb, #e2e8f0 80%, transparent);
+	background: color-mix(in srgb, #fff 90%, transparent);
+	padding: 1.25rem;
+	box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+	backdrop-filter: blur(6px);
+}
+
+.badge {
+	display: inline-flex;
+	border-radius: 9999px;
+	border: 1px solid;
+	padding: 0.125rem 0.625rem;
+	font-size: 0.75rem;
+	font-weight: 600;
+}
