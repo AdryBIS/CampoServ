@@ -12,6 +12,7 @@
 	let lng = $state(data.planta.longitud);
 	let mensaje = $state('');
 	let cargando = $state(false);
+	let cargandoDireccion = $state(false);
 
 	async function ubicar() {
 		mensaje = '';
@@ -30,6 +31,25 @@
 			mensaje = 'Error de red. Ajusta el marcador a mano.';
 		} finally {
 			cargando = false;
+		}
+	}
+
+	async function direccionDesdePin(nuevaLat: number, nuevaLng: number) {
+		cargandoDireccion = true;
+		try {
+			const q = new URLSearchParams({ lat: String(nuevaLat), lng: String(nuevaLng) });
+			const res = await fetch(`/api/geocode?${q}`);
+			const j = await res.json();
+			if (j.found && j.display) {
+				direccion = j.display;
+				mensaje = 'Dirección actualizada desde el mapa.';
+			} else {
+				mensaje = 'No se pudo obtener la dirección exacta desde el mapa.';
+			}
+		} catch {
+			mensaje = 'No se pudo obtener la dirección desde el mapa.';
+		} finally {
+			cargandoDireccion = false;
 		}
 	}
 </script>
@@ -59,6 +79,9 @@
 			<button class="btn-secondary shrink-0" type="button" onclick={ubicar} disabled={cargando}>Ubicar</button>
 		</div>
 		{#if mensaje}<p class="mt-1 text-xs text-slate-600">{mensaje}</p>{/if}
+		{#if cargandoDireccion}
+			<p class="mt-1 text-xs text-slate-500">Buscando dirección desde el mapa…</p>
+		{/if}
 	</div>
 	<div>
 		<label class="label" for="latitud">Latitud</label>
@@ -69,7 +92,7 @@
 		<input class="input" id="longitud" name="longitud" type="number" step="any" required bind:value={lng} />
 	</div>
 	<div class="md:col-span-2">
-		<MapaPlanta bind:lat bind:lng editable={true} />
+		<MapaPlanta bind:lat bind:lng editable={true} onMove={direccionDesdePin} />
 	</div>
 	<div class="flex gap-2 md:col-span-2">
 		<button class="btn-primary" type="submit">Guardar cambios</button>

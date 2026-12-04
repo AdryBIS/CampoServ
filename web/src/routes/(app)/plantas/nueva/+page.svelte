@@ -13,6 +13,7 @@
 	let ubicado = $state(true);
 	let mensaje = $state('Puedes hacer clic en el mapa para marcar el punto, o usar Ubicar.');
 	let cargando = $state(false);
+	let cargandoDireccion = $state(false);
 
 	async function ubicar() {
 		mensaje = '';
@@ -39,6 +40,25 @@
 			ubicado = true;
 		} finally {
 			cargando = false;
+		}
+	}
+
+	async function direccionDesdePin(nuevaLat: number, nuevaLng: number) {
+		cargandoDireccion = true;
+		try {
+			const q = new URLSearchParams({ lat: String(nuevaLat), lng: String(nuevaLng) });
+			const res = await fetch(`/api/geocode?${q}`);
+			const data = await res.json();
+			if (data.found && data.display) {
+				direccion = data.display;
+				mensaje = 'Dirección actualizada desde el mapa.';
+			} else {
+				mensaje = 'No se pudo obtener la dirección exacta desde el mapa.';
+			}
+		} catch {
+			mensaje = 'No se pudo obtener la dirección desde el mapa.';
+		} finally {
+			cargandoDireccion = false;
 		}
 	}
 </script>
@@ -80,6 +100,9 @@
 		{#if mensaje}
 			<p class="mt-1 text-xs text-slate-600">{mensaje}</p>
 		{/if}
+		{#if cargandoDireccion}
+			<p class="mt-1 text-xs text-slate-500">Buscando dirección desde el mapa…</p>
+		{/if}
 	</div>
 
 	<div>
@@ -111,7 +134,7 @@
 
 	{#if ubicado}
 		<div class="md:col-span-2">
-			<MapaPlanta bind:lat bind:lng editable={true} />
+			<MapaPlanta bind:lat bind:lng editable={true} onMove={direccionDesdePin} />
 		</div>
 	{/if}
 
