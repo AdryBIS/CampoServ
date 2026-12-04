@@ -10,8 +10,8 @@
 	let direccion = $state(String(form?.values?.direccion ?? ''));
 	let lat = $state(Number(form?.values?.latitud ?? 28.6353));
 	let lng = $state(Number(form?.values?.longitud ?? -106.0889));
-	let ubicado = $state(Boolean(form?.values?.latitud));
-	let mensaje = $state('');
+	let ubicado = $state(true);
+	let mensaje = $state('Puedes hacer clic en el mapa para marcar el punto, o usar Ubicar.');
 	let cargando = $state(false);
 
 	async function ubicar() {
